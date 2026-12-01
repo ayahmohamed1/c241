@@ -12,7 +12,7 @@ import FinalPage from './components/FinalPage.jsx';
 import MusicPlayer from './components/MusicPlayer.jsx';
 
 // Ordered list of steps — index also drives forward/back direction if extended later.
-const STEPS = ['cover', 'envelopeOpen', 'letter', 'video', 'collage', 'birthday', 'finale'];
+const STEPS = ['cover', 'envelopeOpen', 'letter', 'birthday', 'collage', 'finale', 'video'];
 
 function App() {
   const [stepIndex, setStepIndex] = useState(0);
@@ -59,9 +59,15 @@ const openCover = () => {
           <BirthdayPage key="birthday" config={clientConfig} onNext={goNext} onBack={goBack} />
         )}
         
-        {currentStep === 'finale' && (
-          <FinalPage key="finale" config={clientConfig} onRestart={goToStart} />
-        )}
+{currentStep === 'finale' && (
+<FinalPage
+  key="finale"
+  config={clientConfig}
+  onNext={goNext}
+  onBack={goBack}
+  onRestart={goToStart}
+/>
+)}
       </AnimatePresence>
 <MusicPlayer
   started={musicStarted}

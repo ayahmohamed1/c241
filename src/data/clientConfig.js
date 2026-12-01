@@ -62,7 +62,7 @@ const clientConfig = {
   // 4. SCREEN 2 — ENVELOPE OPEN (card pop-up + balloons)
   // ---------------------------------------------------------------
   envelopeOpen: {
-    heading: 'Happy Birthday,Love!\n Its especially for you. I wanted to do something new for you. Come on, let me amaze you.',
+    heading: 'دوس ع الجواب واقرا كلامي بكل حب وامشي ورا الخطوات للاخر دي حاجه مخصوص ليك يلا بقي اسيبك تنبهر😂❤️',
     subtext: 'tap on the letter for more',
     balloonCount: 6,
   },

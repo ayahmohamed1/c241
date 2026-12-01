@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
  * بجانب بعضهما (Side-by-side) مع تداخل بسيط، تماماً كالصورة المرجعية.
  * ------------------------------------------------------------------
  */
-const FinalPage = ({ config, onRestart }) => {
+const FinalPage = ({ config, onNext, onBack, onRestart }) => {
   const { finale } = config;
   const [elapsed, setElapsed] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
@@ -77,16 +77,27 @@ const FinalPage = ({ config, onRestart }) => {
         ))}
       </motion.div>
 
-      {/* زر إعادة التشغيل */}
-      {onRestart && (
-        <button
-          type="button"
-          onClick={onRestart}
-          className="mt-8 underline underline-offset-4 font-serif text-[#0d162a]/70 hover:text-[#0d162a] transition-colors focus-visible:outline-none z-20 text-sm sm:text-base"
-        >
-          {finale.restartLabel || 'Replay'}
-        </button>
-      )}
+      <div className="flex items-center justify-center gap-8 z-20">
+        {onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="underline underline-offset-4 font-serif text-[#0d162a]/70 hover:text-[#0d162a] transition-colors focus-visible:outline-none text-sm sm:text-base"
+          >
+            Back
+          </button>
+        )}
+        {onNext && (
+          <button
+            type="button"
+            onClick={onNext}
+            className="underline underline-offset-4 font-serif text-[#0d162a] hover:text-[#cf9f53] transition-colors focus-visible:outline-none text-sm sm:text-base font-semibold"
+          >
+            Next
+          </button>
+        )}
+      </div>
+
     </motion.section>
   );
 };

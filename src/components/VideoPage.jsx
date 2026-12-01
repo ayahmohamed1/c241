@@ -104,15 +104,6 @@ const VideoPage = ({ config, onNext, onBack }) => {
           </button>
         )}
 
-        {onNext && (
-          <button
-            type="button"
-            onClick={onNext}
-            className="underline underline-offset-4 font-serif text-[#0d162a] hover:text-[#cf9f53] transition-colors focus-visible:outline-none text-lg font-semibold"
-          >
-            {video.nextLabel}
-          </button>
-        )}
       </div>
     </motion.section>
   );
